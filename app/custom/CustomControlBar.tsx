@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   DisconnectButton,
   useLayoutContext,
@@ -183,7 +183,7 @@ export function CustomControlBar() {
         </div>
 
         <span className="screenshare-btn">
-          <TrackToggle source={Track.Source.ScreenShare} />
+          <ScreenShareToggle />
         </span>
         <DisconnectButton className="end-call-button">
           <span className="material-symbols-outlined">call_end</span>
@@ -271,6 +271,77 @@ function TrackIcon({ trackSource, enabled }: TrackIconProps) {
 }
 
 // Custom hook for track toggle
+function ScreenShareToggle() {
+  const { localParticipant } = useRoomContext();
+  const enabled = localParticipant.isScreenShareEnabled;
+  const [menuOpen, setMenuOpen] = useState(false);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+
+  // Close the menu when the user clicks outside it
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, [menuOpen]);
+
+  const handleButtonClick = () => {
+    if (enabled) {
+      localParticipant.setScreenShareEnabled(false);
+    } else {
+      setMenuOpen((prev) => !prev);
+    }
+  };
+
+  const startFullScreen = () => {
+    setMenuOpen(false);
+    localParticipant.setScreenShareEnabled(true);
+  };
+
+  const startPeelScreen = () => {
+    setMenuOpen(false);
+    localParticipant.setScreenShareEnabled(true, { video: { displaySurface: 'window' } });
+  };
+
+  return (
+    <div ref={wrapperRef} className="screenshare-wrapper">
+      <ControlButton
+        onClick={handleButtonClick}
+        enabled={!enabled}
+        icon={
+          enabled ? (
+            <span
+              button-state="inactive"
+              data-lk-screen-share-enabled="true"
+              className="material-symbols-outlined"
+            >
+              stop_screen_share
+            </span>
+          ) : (
+            <ScreenShareOnSVG />
+          )
+        }
+      />
+      {menuOpen && (
+        <div className="screenshare-menu">
+          <button className="screenshare-menu-item" onClick={startFullScreen}>
+            <span className="material-symbols-outlined screenshare-menu-icon">monitor</span>
+            <span>Full screen</span>
+          </button>
+          <button className="screenshare-menu-item" onClick={startPeelScreen}>
+            <span className="material-symbols-outlined screenshare-menu-icon">open_in_new</span>
+            <span>Peel screen</span>
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function useTrackToggle({ source }: { source: ToggleSource }) {
   const { localParticipant } = useRoomContext();
 

@@ -292,3 +292,52 @@
     width: 3.2rem;
   }
 }
+
+/* ── Screenshare dropdown menu ── */
+.screenshare-wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.screenshare-menu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e2530;
+  border: 1px solid #2e3744;
+  border-radius: 8px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 160px;
+  z-index: 100;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.screenshare-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  color: #ffffff;
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.875rem;
+  cursor: pointer;
+  white-space: nowrap;
+  text-align: left;
+  width: 100%;
+}
+
+.screenshare-menu-item:hover {
+  background: #2e3744;
+}
+
+.screenshare-menu-icon {
+  font-size: 18px;
+  color: #909baa;
+}

@@ -25,7 +25,7 @@ const ParticipantList = () => {
         display: 'flex',
         flexDirection: 'column',
         width: '25vw',
-        margin: '1rem 1rem 4.1rem 0',
+        margin: '1rem 3.5rem 4.1rem 0',
         padding: '1.25rem 1.75rem',
         backgroundColor: '#151E27',
         borderRadius: '0.5rem',

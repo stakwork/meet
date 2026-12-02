@@ -18,6 +18,7 @@ import '@/styles/Chat.css';
 import { FocusLayout, FocusLayoutContainer } from './FocusLayout';
 import { chatMessageFormatter } from '@/lib/chatMessageFormatter';
 import { CustomChatEntry } from '@/lib/CustomChatEntry';
+import { JamieConfetti } from '@/lib/JamieConfetti';
 
 export const CustomVideoLayout: React.FC = () => {
   const { isChatOpen, isParticipantsListOpen } = useCustomLayoutContext();
@@ -93,6 +94,7 @@ export const CustomVideoLayout: React.FC = () => {
           <CustomChatEntry entry={{} as any} />
         </Chat>
       </div>
+      <JamieConfetti />
       <SettingsMenu showSettings={layoutContext.widget.state?.showSettings || false} />
     </div>
   );
